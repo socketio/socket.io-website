@@ -497,6 +497,38 @@ const io = new Server(httpServer, {
 It matches the [maxPayload](https://github.com/websockets/ws/blob/master/doc/ws.md#new-websocketserveroptions-callback) option of the ws package.
 
 
+### `maxBufferedChunks`
+
+*Added in v4.8.x (via `engine.io@6.6.13`)*
+
+Default value: `10_000`
+
+The maximum number of chunks that can be buffered while reading an HTTP request body. This helps prevent denial-of-service attacks where an attacker sends a request with excessively fragmented chunks.
+
+```js
+const io = new Server(httpServer, {
+  maxBufferedChunks: 1_000
+});
+```
+
+The `maxBufferedChunks` option is also forwarded to the `ws` server: https://github.com/websockets/ws/commit/2b2abd458a1b647d0b6033bd62a619c36189839a
+
+
+### `httpRequestBodyTimeout`
+
+*Added in v4.8.x (via `engine.io@6.6.13`)*
+
+Default value: `30_000`
+
+How many milliseconds to wait for an HTTP request body to be fully received. If the body is not fully received within this timeout, the server will respond with a 408 Request Timeout error.
+
+```js
+const io = new Server(httpServer, {
+  httpRequestBodyTimeout: 60_000
+});
+```
+
+
 ### `perMessageDeflate`
 
 <details className="changelog">
