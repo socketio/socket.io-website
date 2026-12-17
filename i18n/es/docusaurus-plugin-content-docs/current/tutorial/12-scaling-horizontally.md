@@ -63,6 +63,13 @@ bun add @socket.io/cluster-adapter
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install @socket.io/cluster-adapter
+```
+
+  </TabItem>
 </Tabs>
 
 Ahora lo conectamos:

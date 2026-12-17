@@ -55,6 +55,13 @@ bun add sqlite sqlite3
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install sqlite sqlite3
+```
+
+  </TabItem>
 </Tabs>
 
 We will simply store each message in a SQL table:
