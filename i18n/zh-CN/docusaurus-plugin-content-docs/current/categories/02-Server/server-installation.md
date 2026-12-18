@@ -59,6 +59,13 @@ bun add socket.io
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install socket.io
+```
+
+  </TabItem>
 </Tabs>
 
 安装特定版本：
@@ -89,6 +96,13 @@ pnpm add socket.io@version
 
 ```sh
 bun add socket.io@version
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install socket.io@version
 ```
 
   </TabItem>
@@ -143,6 +157,13 @@ bun add --optional bufferutil utf-8-validate
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install --save-optional bufferutil utf-8-validate
+```
+
+  </TabItem>
 </Tabs>
 
 请注意，这些包是可选的，如果它们不可用，WebSocket 服务器将回退到 Javascript 实现。更多信息可以在[这里](https://github.com/websockets/ws/#opt-in-for-performance-and-spec-compliance)找到。
@@ -179,6 +200,13 @@ pnpm add eiows
 
 ```sh
 bun add eiows
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install eiows
 ```
 
   </TabItem>
@@ -229,6 +257,13 @@ pnpm add uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
 
 ```sh
 bun add uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
 ```
 
   </TabItem>

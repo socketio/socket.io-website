@@ -59,6 +59,13 @@ bun add socket.io
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install socket.io
+```
+
+  </TabItem>
 </Tabs>
 
 To install a specific version:
@@ -89,6 +96,13 @@ pnpm add socket.io@version
 
 ```sh
 bun add socket.io@version
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install socket.io@version
 ```
 
   </TabItem>
@@ -143,6 +157,13 @@ bun add --optional bufferutil utf-8-validate
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install --save-optional bufferutil utf-8-validate
+```
+
+  </TabItem>
 </Tabs>
 
 Please note that these packages are optional, the WebSocket server will fallback to the Javascript implementation if they are not available. More information can be found [here](https://github.com/websockets/ws/#opt-in-for-performance-and-spec-compliance).
@@ -179,6 +200,13 @@ pnpm add eiows
 
 ```sh
 bun add eiows
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install eiows
 ```
 
   </TabItem>
@@ -229,6 +257,13 @@ pnpm add uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
 
 ```sh
 bun add uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
+```
+
+  </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install uWebSockets.js@uNetworking/uWebSockets.js#v20.4.0
 ```
 
   </TabItem>

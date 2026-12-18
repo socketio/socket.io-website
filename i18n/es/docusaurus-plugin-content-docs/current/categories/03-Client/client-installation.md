@@ -164,6 +164,13 @@ bun add socket.io-client
 ```
 
   </TabItem>
+  <TabItem value="vlt" label="vlt">
+
+```sh
+vlt install socket.io-client
+```
+
+  </TabItem>
 </Tabs>
 
 El cliente también puede ejecutarse desde Node.js.
