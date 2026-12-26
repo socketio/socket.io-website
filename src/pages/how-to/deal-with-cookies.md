@@ -55,19 +55,19 @@ This cookie can then be used for cookie-based sticky session, when scaling to mu
 You can also customize the headers sent by the server:
 
 ```js
-import { serialize, parse } from "cookie";
+import { parseCookie, stringifySetCookie } from "cookie";
 
 // called during the handshake
 io.engine.on("initial_headers", (headers, request) => {
-  headers["set-cookie"] = serialize("uid", "1234", { sameSite: "strict" });
+  headers["set-cookie"] = stringifySetCookie({ name: "uid", value: "1234", sameSite: "strict" });
 });
 
 // called for each HTTP request (including the WebSocket upgrade)
 io.engine.on("headers", (headers, request) => {
   if (!request.headers.cookie) return;
-  const cookies = parse(request.headers.cookie);
+  const cookies = parseCookie(request.headers.cookie);
   if (!cookies.randomId) {
-    headers["set-cookie"] = serialize("randomId", "abc", { maxAge: 86400 });
+    headers["set-cookie"] = stringifySetCookie({ name: "randomId", value: "abc", maxAge: 86400 });
   }
 });
 ```
@@ -80,7 +80,7 @@ Please note that event emitters are synchronous:
 io.engine.on("initial_headers", async (headers, request) => {
   // WARNING! this won't work
   const session = await fetchSession(request);
-  headers["set-cookie"] = serialize("sid", session.id, { sameSite: "strict" });
+  headers["set-cookie"] = stringifySetCookie({ name: "sid", value: session.id, sameSite: "strict" });
 });
 ```
 
