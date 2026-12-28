@@ -179,7 +179,7 @@ httpProxy
 
 ## Caddy 2
 
-Content of `Caddyfile` for [Caddy 2](https://caddyserver.com/v2), if you only want to forward the Socket.IO requests
+Content of `Caddyfile` for [Caddy 2](https://caddyserver.com/docs/), if you only want to forward the Socket.IO requests
 
 ```
 example.com {
