@@ -1863,10 +1863,10 @@ More information about this feature [here](../docs/categories/01-Documentation/c
 A getter proxy that returns the reference to the `request` that originated the underlying engine.io `Client`. Useful for accessing request headers such as `Cookie` or `User-Agent`.
 
 ```js
-import { parse } from "cookie";
+import { parseCookie } from "cookie";
 
 io.on("connection", (socket) => {
-  const cookies = parse(socket.request.headers.cookie || "");
+  const cookies = parseCookie(socket.request.headers.cookie || "");
 });
 ```
 
@@ -2483,13 +2483,13 @@ This event will be emitted when a connection is abnormally closed. Here is the l
 This event will be emitted just before writing the response headers of **each** HTTP request of the session (including the WebSocket upgrade), allowing you to customize them.
 
 ```js
-import { serialize, parse } from "cookie";
+import { parseCookie, stringifySetCookie } from "cookie";
 
 io.engine.on("headers", (headers, request) => {
   if (!request.headers.cookie) return;
-  const cookies = parse(request.headers.cookie);
+  const cookies = parseCookie(request.headers.cookie);
   if (!cookies.randomId) {
-    headers["set-cookie"] = serialize("randomId", "abc", { maxAge: 86400 });
+    headers["set-cookie"] = stringifySetCookie({ name: "randomId", value: "abc", maxAge: 86400 });
   }
 });
 ```
@@ -2504,17 +2504,17 @@ io.engine.on("headers", (headers, request) => {
 This event will be emitted just before writing the response headers of **the first** HTTP request of the session (the handshake), allowing you to customize them.
 
 ```js
-import { serialize } from "cookie";
+import { stringifySetCookie } from "cookie";
 
 io.engine.on("initial_headers", (headers, request) => {
-  headers["set-cookie"] = serialize("uid", "1234", { sameSite: "strict" });
+  headers["set-cookie"] = stringifySetCookie({ name: "uid", value: "1234", sameSite: "strict" });
 });
 ```
 
 If you need to perform some asynchronous operations, you will need to use the [`allowRequest`](./server-options.md#allowrequest) option:
 
 ```js
-import { serialize } from "cookie";
+import { stringifySetCookie } from "cookie";
 
 const io = new Server(httpServer, {
   allowRequest: async (req, callback) => {
@@ -2526,7 +2526,7 @@ const io = new Server(httpServer, {
 
 io.engine.on("initial_headers", (headers, req) => {
   if (req.session) {
-    headers["set-cookie"] = serialize("sid", req.session.id, { sameSite: "strict" });
+    headers["set-cookie"] = stringifySetCookie({ name: "sid", value: req.session.id, sameSite: "strict" });
   }
 });
 ```
