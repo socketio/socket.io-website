@@ -10,7 +10,7 @@ You will find below the configuration for bundling the client library with diffe
 - [Webpack 5](#webpack-5)
   - [Browser](#browser)
   - [Node.js](#nodejs)
-- [Rollup.js](#rollup-js)
+- [Rollup.js](#rollupjs)
   - [Browser](#browser-1)
   - [Node.js](#nodejs-1)
 

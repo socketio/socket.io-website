@@ -23,7 +23,7 @@ Here is the complete list of changes:
   - [Saner default values](#saner-default-values)
   - [CORS handling](#cors-handling)
   - [No more cookie by default](#no-more-cookie-by-default)
-- [API change](#aPI-change)
+- [API change](#api-change)
   - [io.set() is removed](#ioset-is-removed)
   - [No more implicit connection to the default namespace](#no-more-implicit-connection-to-the-default-namespace)
   - [Namespace.connected is renamed to Namespace.sockets and is now a Map](#namespaceconnected-is-renamed-to-namespacesockets-and-is-now-a-map)
@@ -37,7 +37,7 @@ Here is the complete list of changes:
   - [Namespace.clients() is renamed to Namespace.allSockets() and now returns a Promise](#namespaceclients-is-renamed-to-namespaceallsockets-and-now-returns-a-promise)
   - [Client bundles](#client-bundles)
   - [No more "pong" event for retrieving latency](#no-more-pong-event-for-retrieving-latency)
-  - [ES modules syntax](#eS-modules-syntax)
+  - [ES modules syntax](#es-modules-syntax)
   - [`emit()` chains are not possible anymore](#emit-chains-are-not-possible-anymore)
   - [Room names are not coerced to string anymore](#room-names-are-not-coerced-to-string-anymore)
 - [New features](#new-features)
@@ -57,7 +57,7 @@ Here is the complete list of changes:
 
 - the default value of `maxHttpBufferSize` was decreased from `100MB` to `1MB`.
 - the WebSocket [permessage-deflate extension](https://tools.ietf.org/html/draft-ietf-hybi-permessage-compression-19) is now disabled by default
-- you must now explicitly list the domains that are allowed (for CORS, see [below](#cORS-handling))
+- you must now explicitly list the domains that are allowed (for CORS, see [below](#cors-handling))
 - the `withCredentials` option now defaults to `false` on the client side
 
 #### CORS handling
@@ -962,5 +962,5 @@ const socket = io("https://backend.domain.com", {
 Reference:
 
 - [Handling CORS](../02-Server/handling-cors.md)
-- [`cors`](../../server-api.md#cors) option
-- [`withCredentials`](../../client-api.md#withcredentials) option
+- [`cors`](../../server-options.md#cors) option
+- [`withCredentials`](../../client-options.md#withcredentials) option
